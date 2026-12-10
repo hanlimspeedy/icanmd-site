@@ -63,6 +63,7 @@ function syncLayout() {
 smallScreen.addEventListener('change', syncLayout)
 syncLayout()
 
+const captureBase = document.documentElement.dataset.captureBase || 'assets/'
 const tableScenes = [
   ['table-before', '수정 전 문서의 표입니다.'],
   ['table-after', '표 맨 아래에 새 줄을 하나 추가했습니다.'],
@@ -75,9 +76,9 @@ const guideToggle = tableDemo.querySelector('[data-table-guide]')
 function showTable(index) {
   const [file, description] = tableScenes[index]
   tableDemo.dataset.scene = file
-  tableDemo.querySelector('source').srcset = 'assets/' + file + '-mobile.webp'
+  tableDemo.querySelector('source').srcset = captureBase + file + '-mobile.webp'
   const image = tableDemo.querySelector('img')
-  image.src = 'assets/' + file + '.webp'
+  image.src = captureBase + file + '.webp'
   image.alt = description
   tableGuide.dataset.edge = index === 1 ? 'bottom' : 'right'
   guideToggle.hidden = index === 0
@@ -115,7 +116,7 @@ const traceMessages = {
 }
 function showOutput(trace, slide) {
   outputs.dataset.trace = trace
-  slideImage.src = 'assets/export-slide-' + slide + '.webp'
+  slideImage.src = captureBase + 'export-slide-' + slide + '.webp'
   slideImage.alt = 'PowerPoint ' + slide + '번째 슬라이드, ' + slideDescriptions[slide - 1]
   outputs.querySelector('.slide-evidence').hidden = slide !== 2
   slideButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.slide) === slide)))
@@ -148,8 +149,8 @@ const readingScenes = [
 const heroButtons = [...document.querySelectorAll('.hero-switch button')]
 function showDocument(index) {
   const scene = readingScenes[index]
-  const full = 'assets/' + scene.file + '.webp'
-  hero.querySelector('source').srcset = 'assets/' + scene.file + '-mobile.webp'
+  const full = captureBase + scene.file + '.webp'
+  hero.querySelector('source').srcset = captureBase + scene.file + '-mobile.webp'
   const capture = hero.querySelector('img')
   capture.src = full
   capture.alt = scene.alt
@@ -161,7 +162,7 @@ heroButtons.forEach((button, index) => button.addEventListener('click', () => sh
 document.querySelector('.hero-switch').hidden = false
 // 번갈아 읽을 두 번째 장면을 미리 받아 두어 파일을 눌렀을 때 바로 표시한다.
 const nextCapture = new Image()
-nextCapture.src = 'assets/read-note' + (matchMedia('(max-width:699px)').matches ? '-mobile' : '') + '.webp'
+nextCapture.src = captureBase + 'read-note' + (matchMedia('(max-width:699px)').matches ? '-mobile' : '') + '.webp'
 
 const film = document.querySelector('#film')
 const video = film.querySelector('video')
@@ -178,7 +179,7 @@ for (const link of document.querySelectorAll('[data-film]')) {
     const [title, description, poster] = filmScenes[link.dataset.film]
     film.querySelector('#film-title').textContent = title
     film.querySelector('[data-film-description]').textContent = description
-    video.poster = 'assets/' + poster
+    video.poster = captureBase + poster
     video.src = link.href
     film.showModal()
     video.play().catch(() => {})
