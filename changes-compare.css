@@ -1,0 +1,182 @@
+/* 변경 기록(#changes) 비교 시안용 스타일 (기존 index.html / variant.css 무수정) */
+
+.changes-lab {
+  margin: 0 0 clamp(20px, 2.2vw, 32px);
+  padding: 14px 16px;
+  background: #f7f5ef;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  display: grid;
+  gap: 10px;
+}
+.lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.lab-label {
+  min-width: 72px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--action);
+  letter-spacing: .02em;
+}
+.lab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lab-buttons button {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid #cdd3c9;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.3;
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+.lab-buttons button:hover {
+  border-color: var(--action);
+  color: var(--ink);
+}
+.lab-buttons button[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: #ffffff;
+  font-weight: 650;
+}
+.lab-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+/* 이미지 변형 4종 */
+.changes[data-art="photo-a"] .growth-frame {
+  background-image: url('assets/growth-study-a.webp');
+}
+.changes[data-art="photo-b"] .growth-frame {
+  background-image: url('assets/growth-study-b.webp');
+}
+.changes[data-art="orig"] .growth-frame {
+  background-image: url('assets/growth-study.webp');
+}
+.changes[data-art="sketch"] .growth-frame {
+  background-image: url('assets/tulip-sketches.webp');
+  mix-blend-mode: multiply;
+}
+.changes[data-art="sketch"] .growth-frame {
+  border-color: transparent !important;
+}
+
+/* 공통: 축소 배치 모드(3col / 1col)에서는 모바일/PC 모두 3분할 정확 매핑 */
+.changes[data-layout="3col"] .growth-frame,
+.changes[data-layout="1col"] .growth-frame {
+  aspect-ratio: 1;
+  background-size: 300% 100%;
+  background-position: var(--stage-x) center;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+/* 1안: 데스크톱 3열 가로 유지 + 좌측 76px 소형 표본 썸네일 */
+@media (min-width: 700px) {
+  .changes[data-layout="3col"] .growth-log {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 38px);
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .changes[data-layout="3col"] .growth-log li {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+  .changes[data-layout="3col"] .growth-frame {
+    width: 76px;
+    height: 76px;
+    margin-top: 2px;
+  }
+  .changes[data-layout="3col"] .release-entry {
+    padding: 0;
+  }
+  .changes[data-layout="3col"] .release-entry h3 {
+    font-size: clamp(17px, 1.3vw, 20px);
+    margin: 3px 0 6px;
+  }
+  .changes[data-layout="3col"] .release-entry p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* 2안: 데스크톱 1열 연대기 목록 + 좌측 88px 썸네일 + 가는 가로선 */
+  .changes[data-layout="1col"] .growth-log {
+    display: block;
+    border-top: 1px solid var(--rule);
+  }
+  .changes[data-layout="1col"] .growth-log li {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: clamp(18px, 2.2vw, 30px);
+    align-items: center;
+    padding-block: clamp(16px, 1.8vw, 24px);
+  }
+  .changes[data-layout="1col"] .growth-log li + li {
+    border-top: 1px solid var(--rule);
+  }
+  .changes[data-layout="1col"] .growth-frame {
+    width: 88px;
+    height: 88px;
+  }
+  .changes[data-layout="1col"] .release-entry {
+    padding: 0;
+  }
+  .changes[data-layout="1col"] .release-entry h3 {
+    font-size: clamp(18px, 1.35vw, 22px);
+    margin: 2px 0 4px;
+  }
+}
+
+@media (min-width: 960px) {
+  .changes[data-layout="1col"] .release-entry {
+    display: grid;
+    grid-template-columns: 108px 200px minmax(0, 1fr);
+    column-gap: clamp(14px, 2vw, 28px);
+    align-items: baseline;
+  }
+  .changes[data-layout="1col"] .release-entry h3 {
+    margin: 0;
+  }
+  .changes[data-layout="1col"] .release-entry p {
+    max-width: 44em;
+    margin: 0;
+  }
+}
+
+@media (max-width: 699px) {
+  .changes[data-layout="3col"] .growth-log li,
+  .changes[data-layout="1col"] .growth-log li {
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    padding-block: 14px;
+  }
+  .changes[data-layout="3col"] .growth-frame,
+  .changes[data-layout="1col"] .growth-frame {
+    width: 76px;
+    height: 76px;
+    min-height: 0;
+    background-position: var(--stage-x) center !important;
+    background-size: 300% 100% !important;
+  }
+  .changes[data-layout="3col"] .release-entry,
+  .changes[data-layout="1col"] .release-entry {
+    padding: 0;
+  }
+}
