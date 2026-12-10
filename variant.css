@@ -1,56 +1,17 @@
-/* 비교용 개선 레이어: 창 프레임·무대 분리, 섹션 리듬 교차, 보조 텍스트 다이어트 */
-.compare-bar {
-  background: #1c2d23;
-  color: #dce4dc;
-  font-size: 12px;
-  border-bottom: 1px solid #2b4234;
-}
-.compare-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  min-height: 38px;
-  padding-block: 5px;
-}
-.compare-label {
-  color: #9cb0a0;
-  font-weight: 600;
-  margin-right: 4px;
-}
-.compare-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.compare-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 2px 10px;
-  border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  color: #e9efe9;
-  transition: background-color .15s ease, border-color .15s ease;
-}
-.compare-links a:hover {
-  background: rgba(255, 255, 255, .1);
-}
-.compare-links a[aria-current="page"] {
-  background: #fdfcf9;
-  color: #1c2d23;
-  border-color: #fdfcf9;
-  font-weight: 650;
-}
+/* 창 프레임·무대 분리, 섹션 리듬 교차, 보조 텍스트 다이어트 */
 
 /* 도형-배경 분리: 중립 무대(Stage Mat) + 떠 있는 앱 창(Window Chrome) */
 .stage-frame {
+  min-width: 0;
+  max-width: 100%;
   background: #efede6;
   border: 1px solid #e1dfd6;
   border-radius: 14px;
   padding: clamp(12px, 1.5vw, 22px);
 }
 .app-window {
+  min-width: 0;
+  max-width: 100%;
   background: #ffffff;
   border: 1px solid rgba(37, 60, 45, .13);
   border-radius: 9px;
@@ -316,5 +277,13 @@
   }
   .demo-image {
     min-height: 0;
+  }
+}
+@media (max-width: 699px) {
+  .hero-figure .stage-frame {
+    margin-inline: 18px;
+  }
+  .screen-paper {
+    padding: 0;
   }
 }

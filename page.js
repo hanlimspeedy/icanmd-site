@@ -111,7 +111,7 @@ const traceControls = outputs.querySelector('.trace-controls')
 const traceButtons = [...traceControls.querySelectorAll('button')]
 const traceMessages = {
   clean: '내보낸 PDF와 PowerPoint 슬라이드를 나란히 비교할 수 있습니다.',
-  date: '문서에서 고친 날짜(4.15)가 PDF와 슬라이드 표에 똑같이 반영됐습니다.',
+  date: '문서에서 고친 날짜(Apr 15)가 PDF와 슬라이드 표에 똑같이 반영됐습니다.',
   photo: '문서에서 맞춘 사진 배치가 PDF와 슬라이드에도 그대로 들어갑니다.',
 }
 function showOutput(trace, slide) {
@@ -143,8 +143,8 @@ slideStrip.hidden = false
 
 const hero = document.querySelector('.hero-figure')
 const readingScenes = [
-  { file: 'read-visit', description: '문법 기호 없이 표와 사진이 정리된 모양 그대로 읽습니다.', alt: '봄 온실 산책. 두 문서가 열린 icanMD에 관람 안내 표와 온실 사진이 보입니다.' },
-  { file: 'read-note', description: '다른 문서를 열어도 읽던 화면 그대로 자연스럽게 이어집니다.', alt: '튤립 관찰 노트. icanMD에 꽃잎과 봉오리의 상태, 다음 관찰일과 사진이 보입니다.' },
+  { file: 'read-visit', description: '문법 기호 없이 표와 사진이 정리된 모양 그대로 읽습니다.', alt: 'Spring Greenhouse Walk. 두 문서가 열린 icanMD에 관람 안내 표와 온실 사진이 보입니다.' },
+  { file: 'read-note', description: '다른 문서를 열어도 읽던 화면 그대로 자연스럽게 이어집니다.', alt: 'Tulip Field Notes. icanMD에 꽃잎과 봉오리의 상태, 다음 관찰일과 사진이 보입니다.' },
 ]
 const heroButtons = [...document.querySelectorAll('.hero-switch button')]
 function showDocument(index) {
