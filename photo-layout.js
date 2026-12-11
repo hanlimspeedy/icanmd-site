@@ -2,8 +2,8 @@
 
 ;(() => {
   const photos = {
-    house: { name: '온실 풍경', ratio: 16 / 9 },
-    flower: { name: '홑튤립', ratio: 2 / 3 },
+    house: { name: '온실', ratio: 16 / 9 },
+    flower: { name: '개화', ratio: 2 / 3 },
     bud: { name: '봉오리', ratio: 1 },
   }
   const presets = {
