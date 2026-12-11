@@ -126,7 +126,6 @@ function showOutput(trace, slide) {
   outputs.dataset.trace = trace
   slideImage.src = captureBase + 'export-slide-' + slide + '.webp'
   slideImage.alt = 'PowerPoint ' + slide + '번째 슬라이드, ' + slideDescriptions[slide - 1]
-  outputs.querySelector('.slide-evidence').hidden = slide !== 2
   slideButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.slide) === slide)))
   traceButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.trace === trace)))
   outputs.querySelectorAll('.guide-outline').forEach(mark => { mark.hidden = trace === 'clean' })
