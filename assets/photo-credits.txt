@@ -1,8 +1,10 @@
 # Photo Credits (CC0 / CC BY 2.0 / CC BY-SA 2.0)
 
 - greenhouse-bed.webp
-  Source: Wikimedia Commons — File:Tulipa 'Pink Impression' 2016 04.JPG
-  License: CC0 1.0 (Public Domain Dedication)
+  Title: pale tulips
+  Author: Muffet
+  License: CC BY 2.0
+  Source: https://www.flickr.com/photos/53133240@N00/112951086
 
 - house.webp
   Title: Green house
@@ -11,10 +13,10 @@
   Source: https://www.flickr.com/photos/sx-242/5045408972/
 
 - flower.webp
-  Title: pale tulips
-  Author: Muffet
+  Title: Pale Pink Tulip
+  Author: revjett
   License: CC BY 2.0
-  Source: https://www.flickr.com/photos/53133240@N00/112951086
+  Source: https://www.flickr.com/photos/31276415@N08/3022778824
 
 - bud.webp
   Source: Wikimedia Commons — File:Tulipa 'Mondial' multiflowering 2015 01.jpg
