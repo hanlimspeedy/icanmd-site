@@ -137,27 +137,27 @@
 }
 
 @media (min-width: 900px) {
-  /* 01 사진 배치: 상단 가로 헤더 + 아래 풀폭 인터랙티브 무대 */
-  .notebook > section.workshop {
+  /* 01 사진 배치 · 03 내보내기 공통: 상단 가로 2단 헤더 + 아래 풀폭 무대 */
+  .notebook > section.workshop,
+  .notebook > section.outputs {
     display: block;
   }
-  .workshop .chapter-head {
+  .workshop .chapter-head,
+  .outputs .chapter-head {
     display: grid;
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr) auto;
-    column-gap: clamp(24px, 3vw, 48px);
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr);
+    column-gap: clamp(28px, 3.6vw, 56px);
     align-items: end;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
     padding-top: 0;
   }
-  .workshop .chapter-head .chapter-aside {
-    margin: 0;
-    max-width: 29em;
+  .workshop .chapter-head {
+    margin-bottom: 26px;
   }
-  .workshop .chapter-head::after {
-    grid-column: 3;
+  .workshop .chapter-head .chapter-aside,
+  .outputs .chapter-head .chapter-aside {
     margin: 0;
-    width: clamp(92px, 8.5vw, 130px);
-    align-self: center;
+    max-width: 34em;
   }
   .desk-mat {
     padding: clamp(16px, 1.8vw, 24px);
@@ -188,9 +188,6 @@
   }
   .proof .chapter-head .chapter-aside {
     margin-bottom: 0;
-  }
-  .proof .chapter-head::after {
-    display: none;
   }
   .proof .proof-spread {
     display: contents;
@@ -233,28 +230,6 @@
     grid-column: 1 / -1;
   }
 
-  /* 03 내보내기: 상단 가로 헤더 + 아래 풀폭 비교 무대 */
-  .notebook > section.outputs {
-    display: block;
-  }
-  .outputs .chapter-head {
-    display: grid;
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr) auto;
-    column-gap: clamp(24px, 3vw, 48px);
-    align-items: end;
-    margin-bottom: 24px;
-    padding-top: 0;
-  }
-  .outputs .chapter-head .chapter-aside {
-    margin: 0;
-    max-width: 29em;
-  }
-  .outputs .chapter-head::after {
-    grid-column: 3;
-    margin: 0;
-    width: clamp(92px, 8.5vw, 130px);
-    align-self: center;
-  }
 }
 
 @media (max-width: 899px) {
