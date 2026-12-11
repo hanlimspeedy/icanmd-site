@@ -68,7 +68,16 @@
           <button type="button" data-house-pick="curr" aria-pressed="false">현재 라이브 (흙 노출)</button>
         </div>
       </div>
-      <p class="lab-note" data-lab-summary>현재 보기: 방향 B (창가 여백·새잎·봉오리·한 송이) · 축소·은은히(36%) / 온실: 방향 B (여백 있는 흰 온실·밝은 자갈 새싹)</p>
+      <div class="lab-row">
+        <span class="lab-label">봉오리 (#photos·#features)</span>
+        <div class="lab-buttons" role="group" aria-label="봉오리 사진 선택">
+          <button type="button" data-bud-pick="b1" aria-pressed="true">방향 B-1 (유리창 여백·단일 봉오리)</button>
+          <button type="button" data-bud-pick="b2" aria-pressed="false">방향 B-2 (온실 창턱·밝은 자갈)</button>
+          <button type="button" data-bud-pick="a1" aria-pressed="false">방향 A (실사 단일 녹색 봉오리)</button>
+          <button type="button" data-bud-pick="curr" aria-pressed="false">현재 라이브 (여러 봉오리)</button>
+        </div>
+      </div>
+      <p class="lab-note" data-lab-summary>현재 보기: 방향 B (창가 여백·새잎·봉오리·한 송이) · 축소·은은히(36%) / 온실: 방향 B / 봉오리: 방향 B-1</p>
     </section>
   </div>
 
@@ -109,9 +118,9 @@
         </div>
       </div>
       <div class="stage-frame desk-mat">
-        <div class="house-inline-bar" aria-label="온실 풍경 바로 비교">
+        <div class="house-inline-bar" aria-label="온실 풍경 및 봉오리 바로 비교">
           <div class="lab-head">
-            <strong>온실 풍경(1번째 사진) 즉시 비교</strong>
+            <strong>온실 풍경(1번째) · 봉오리(2번째) 즉시 비교</strong>
             <div class="lab-jump"><a href="#reading">↑ 첫 화면(Hero)으로 돌아가기</a></div>
           </div>
           <div class="lab-row">
@@ -123,6 +132,15 @@
               <button type="button" data-house-pick="g3" aria-pressed="false">방향 A-3 (Allan 돌길 온실)</button>
               <button type="button" data-house-pick="g4" aria-pressed="false">방향 A-4 (Dunedin 외관)</button>
               <button type="button" data-house-pick="curr" aria-pressed="false">현재 라이브 (흙 노출)</button>
+            </div>
+          </div>
+          <div class="lab-row">
+            <span class="lab-label">봉오리 (2번째)</span>
+            <div class="lab-buttons" role="group" aria-label="봉오리 사진 선택">
+              <button type="button" data-bud-pick="b1" aria-pressed="true">방향 B-1 (유리창 여백·단일 봉오리)</button>
+              <button type="button" data-bud-pick="b2" aria-pressed="false">방향 B-2 (온실 창턱·밝은 자갈)</button>
+              <button type="button" data-bud-pick="a1" aria-pressed="false">방향 A (실사 단일 녹색 봉오리)</button>
+              <button type="button" data-bud-pick="curr" aria-pressed="false">현재 라이브 (여러 봉오리)</button>
             </div>
           </div>
         </div>
@@ -179,7 +197,7 @@
             <figcaption aria-live="polite">수정 전 문서의 표입니다.</figcaption>
           </figure>
           <aside class="margin-note" aria-labelledby="note-title">
-            <img class="note-photo" src="assets/bud.webp" width="760" height="760" alt="연분홍빛이 비치는 닫힌 봉오리" loading="lazy"><p class="note-label">부분 수정 예시</p>
+            <img class="note-photo" src="assets/compare-bud-b1.webp" width="760" height="760" alt="연분홍빛이 비치는 닫힌 봉오리" loading="lazy"><p class="note-label">부분 수정 예시</p>
             <h3 id="note-title">수정 전후 비교</h3>
 
             <p class="proof-date" aria-label="4월 12일에서 4월 15일로"><del>Apr 12</del><span aria-hidden="true">→</span><ins>Apr 15</ins></p>
@@ -297,68 +315,91 @@
       g4: '방향 A-4 (Dunedin 유리온실 외관, CC0)',
       curr: '현재 라이브 (흙 많이 노출됨)',
     };
+    const budFiles = {
+      b1: 'assets/compare-bud-b1.webp',
+      b2: 'assets/compare-bud-b2.webp',
+      a1: 'assets/compare-bud-a1.webp',
+      curr: 'assets/bud.webp',
+    };
+    const budLabels = {
+      b1: '방향 B-1 (흐린 흰 유리창 여백·단일 봉오리)',
+      b2: '방향 B-2 (유리온실 창턱·밝은 자갈 위 단일 봉오리)',
+      a1: '방향 A (실사 Spring Green 단일 녹색 봉오리, CC BY 2.0)',
+      curr: '현재 라이브 (여러 봉오리·짙은 잎)',
+    };
 
     const q = new URLSearchParams(location.search);
     let state = {
       hero: heroFiles[q.get('hero')] ? q.get('hero') : 'b1',
       scale: scaleLabels[q.get('scale')] ? q.get('scale') : 'compact',
       house: houseFiles[q.get('house')] ? q.get('house') : 'b1',
+      bud: budFiles[q.get('bud')] ? q.get('bud') : 'b1',
     };
 
     const heroSection = document.getElementById('reading');
     const heroImg = document.getElementById('compare-hero-img');
     const board = document.getElementById('photo-board');
+    const noteBudImg = document.querySelector('.note-photo');
     const summary = document.querySelector('[data-lab-summary]');
 
-    function syncHouseImg() {
-      if (!board) return;
-      const targetSrc = houseFiles[state.house];
-      const img = board.querySelector('[data-photo="house"] img');
+    function setImgIfChanged(img, targetSrc) {
       if (img && img.getAttribute('src') !== targetSrc) {
         img.setAttribute('src', targetSrc);
       }
     }
 
+    function syncBoardImgs() {
+      if (board) {
+        setImgIfChanged(board.querySelector('[data-photo="house"] img'), houseFiles[state.house]);
+        setImgIfChanged(board.querySelector('[data-photo="bud"] img'), budFiles[state.bud]);
+      }
+      setImgIfChanged(noteBudImg, budFiles[state.bud]);
+    }
+
+    const controls = [
+      ['hero', '[data-hero-pick]', 'heroPick'],
+      ['scale', '[data-scale-pick]', 'scalePick'],
+      ['house', '[data-house-pick]', 'housePick'],
+      ['bud', '[data-bud-pick]', 'budPick'],
+    ];
+
     function apply(pushUrl) {
       heroSection.dataset.heroArt = state.hero;
       heroSection.dataset.heroScale = state.scale;
-      if (heroImg) heroImg.setAttribute('src', heroFiles[state.hero]);
+      setImgIfChanged(heroImg, heroFiles[state.hero]);
 
-      document.querySelectorAll('[data-hero-pick]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.heroPick === state.hero));
-      });
-      document.querySelectorAll('[data-scale-pick]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.scalePick === state.scale));
-      });
-      document.querySelectorAll('[data-house-pick]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.housePick === state.house));
+      controls.forEach(([key, selector, datasetKey]) => {
+        document.querySelectorAll(selector).forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset[datasetKey] === state[key]));
+        });
       });
 
-      syncHouseImg();
+      syncBoardImgs();
       if (summary) {
-        summary.textContent = '현재 보기: ' + heroLabels[state.hero] + ' · ' + scaleLabels[state.scale] + ' / 온실: ' + houseLabels[state.house];
+        summary.textContent = '현재 보기: ' + heroLabels[state.hero] + ' · ' + scaleLabels[state.scale]
+          + ' / 온실: ' + houseLabels[state.house] + ' / 봉오리: ' + budLabels[state.bud];
       }
 
       if (pushUrl) {
         const next = new URLSearchParams(location.search);
-        next.set('hero', state.hero);
-        next.set('scale', state.scale);
-        next.set('house', state.house);
+        controls.forEach(([key]) => next.set(key, state[key]));
         history.replaceState(null, '', '?' + next.toString() + location.hash);
       }
     }
 
     document.addEventListener('click', ev => {
-      const hBtn = ev.target.closest('[data-hero-pick]');
-      if (hBtn) { state.hero = hBtn.dataset.heroPick; apply(true); return; }
-      const sBtn = ev.target.closest('[data-scale-pick]');
-      if (sBtn) { state.scale = sBtn.dataset.scalePick; apply(true); return; }
-      const gBtn = ev.target.closest('[data-house-pick]');
-      if (gBtn) { state.house = gBtn.dataset.housePick; apply(true); return; }
+      for (const [key, selector, datasetKey] of controls) {
+        const btn = ev.target.closest(selector);
+        if (btn) {
+          state[key] = btn.dataset[datasetKey];
+          apply(true);
+          return;
+        }
+      }
     });
 
     if (board) {
-      new MutationObserver(syncHouseImg).observe(board, { childList: true, subtree: true });
+      new MutationObserver(syncBoardImgs).observe(board, { childList: true, subtree: true });
     }
     window.addEventListener('DOMContentLoaded', () => apply(false));
     apply(false);
