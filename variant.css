@@ -81,7 +81,15 @@
   margin: 0 0 10px;
 }
 .demo-image { aspect-ratio: auto; min-height: 150px; }
-.proof-tools { padding-top: 10px; }
+.proof-tools {
+  padding-top: 0;
+  padding-inline: 4px;
+  margin-bottom: 6px;
+}
+.demo figcaption {
+  padding-inline: 4px;
+  margin-top: 8px;
+}
 
 /* 출력물 무대 */
 .artifact-mat {
