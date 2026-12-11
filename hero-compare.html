@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fdfcf9">
   <meta name="description" content="icanMD 히어로 표지 및 온실 풍경 사진 후보 비교 시안">
-  <title>icanMD — 히어로 · 온실 사진 비교</title>
+  <title>icanMD — 히어로 · 온실 사진 비교 (방향 A · 방향 B)</title>
   <link rel="icon" href="assets/icanmd.png" type="image/png">
   <link rel="stylesheet" href="assets/type.css">
   <link rel="stylesheet" href="style.css">
@@ -31,7 +31,7 @@
   <div class="hero-lab-wrap">
     <section class="hero-lab" aria-label="히어로 표지 및 온실 사진 비교 컨트롤">
       <div class="lab-head">
-        <strong>사진 · 크기 비교 시안</strong>
+        <strong>방향 A(단일 실사) · 방향 B(설계 구도 실사화) 비교 시안</strong>
         <div class="lab-jump">
           <a href="#photos">↓ 온실 풍경(#photos) 바로 보기</a>
           <a href="index.html">현재 라이브 페이지</a>
@@ -40,17 +40,19 @@
       <div class="lab-row">
         <span class="lab-label">표지 사진 (Hero)</span>
         <div class="lab-buttons" role="group" aria-label="표지 사진 선택">
-          <button type="button" data-hero-pick="curr" aria-pressed="false">현재 (창가 큰 꽃)</button>
-          <button type="button" data-hero-pick="h1" aria-pressed="true">H1 (연분홍·크림 튤립 중경)</button>
-          <button type="button" data-hero-pick="h2" aria-pressed="false">H2 (작은 튤립 봉오리)</button>
-          <button type="button" data-hero-pick="h3" aria-pressed="false">H3 (꽃 없이 유리온실 아치)</button>
+          <button type="button" data-hero-pick="b1" aria-pressed="true">방향 B (창가 여백·새잎·봉오리·한 송이)</button>
+          <button type="button" data-hero-pick="a1" aria-pressed="false">방향 A-1 (실사 어린 봉오리 + 여백)</button>
+          <button type="button" data-hero-pick="h3" aria-pressed="false">방향 A-2 (실사 흰 유리온실 아치)</button>
+          <button type="button" data-hero-pick="h1" aria-pressed="false">이전 중경 꽃밭 (H1 대조)</button>
+          <button type="button" data-hero-pick="orig" aria-pressed="false">초기 원본 (3523b9e)</button>
+          <button type="button" data-hero-pick="curr" aria-pressed="false">현재 라이브 (큰 꽃)</button>
         </div>
       </div>
       <div class="lab-row">
         <span class="lab-label">표지 크기 · 톤</span>
         <div class="lab-buttons" role="group" aria-label="표지 크기 및 투명도 선택">
+          <button type="button" data-scale-pick="compact" aria-pressed="true">축소 · 은은히 (36%)</button>
           <button type="button" data-scale-pick="orig" aria-pressed="false">기존 크기 (46%)</button>
-          <button type="button" data-scale-pick="compact" aria-pressed="true">축소 · 은은히 (31%)</button>
           <button type="button" data-scale-pick="corner" aria-pressed="false">소형 코너 (우하단)</button>
           <button type="button" data-scale-pick="none" aria-pressed="false">배경 사진 비움</button>
         </div>
@@ -58,23 +60,24 @@
       <div class="lab-row">
         <span class="lab-label">온실 풍경 (#photos)</span>
         <div class="lab-buttons" role="group" aria-label="온실 풍경 사진 선택">
-          <button type="button" data-house-pick="curr" aria-pressed="false">현재 (흙 노출)</button>
-          <button type="button" data-house-pick="g1" aria-pressed="true">G1 (Phipps 튤립 온실)</button>
-          <button type="button" data-house-pick="g2" aria-pressed="false">G2 (Dunedin 흰 유리온실)</button>
-          <button type="button" data-house-pick="g3" aria-pressed="false">G3 (Allan 돌길 꽃 온실)</button>
-          <button type="button" data-house-pick="g4" aria-pressed="false">G4 (잔디 위 유리온실 외관)</button>
+          <button type="button" data-house-pick="b1" aria-pressed="true">방향 B (여백 있는 흰 온실·밝은 자갈 새싹)</button>
+          <button type="button" data-house-pick="g2" aria-pressed="false">방향 A-1 (Dunedin 흰 유리온실 내부)</button>
+          <button type="button" data-house-pick="g1" aria-pressed="false">방향 A-2 (Phipps 유리온실 봄 화단)</button>
+          <button type="button" data-house-pick="g3" aria-pressed="false">방향 A-3 (Allan 돌길 꽃 온실)</button>
+          <button type="button" data-house-pick="g4" aria-pressed="false">방향 A-4 (Dunedin 유리온실 외관)</button>
+          <button type="button" data-house-pick="curr" aria-pressed="false">현재 라이브 (흙 노출)</button>
         </div>
       </div>
-      <p class="lab-note" data-lab-summary>현재 보기: H1 (Butchart Gardens 연분홍·크림 튤립 중경) · 축소·은은히(31%) / 온실: G1 (Phipps 유리온실 봄 화단, CC0)</p>
+      <p class="lab-note" data-lab-summary>현재 보기: 방향 B (창가 여백·새잎·봉오리·한 송이) · 축소·은은히(36%) / 온실: 방향 B (여백 있는 흰 온실·밝은 자갈 새싹)</p>
     </section>
   </div>
 
   <main id="main">
-    <section id="reading" class="hero" data-hero-art="h1" data-hero-scale="compact" aria-labelledby="hero-title">
+    <section id="reading" class="hero" data-hero-art="b1" data-hero-scale="compact" aria-labelledby="hero-title">
       <div class="cover-copy">
         <p class="product-type">보이는 그대로 고치는 Markdown 편집기</p>
         <h1 id="hero-title">열어서 읽고,<br>바로 고칩니다.</h1>
-        <div class="cover-bed"><img id="compare-hero-img" src="assets/compare-hero-h1.webp" alt="" width="1140" height="456" fetchpriority="high"></div>
+        <div class="cover-bed"><img id="compare-hero-img" src="assets/compare-hero-b1.webp" alt="" width="1140" height="456" fetchpriority="high"></div>
         <p class="hero-intro">여러 Markdown 파일을 편하게 읽다가,<br>고칠 곳이 보이면 그 자리에서 바로 손보세요.</p>
         <div class="hero-actions"><a class="primary" href="#download"><span data-download-label>다운로드 안내</span> <span aria-hidden="true">↓</span></a><a class="try-link" href="#photos">직접 만져 보기</a></div>
       </div>
@@ -114,11 +117,12 @@
           <div class="lab-row">
             <span class="lab-label">온실 풍경</span>
             <div class="lab-buttons" role="group" aria-label="온실 풍경 사진 선택">
-              <button type="button" data-house-pick="curr" aria-pressed="false">현재 (흙 노출)</button>
-              <button type="button" data-house-pick="g1" aria-pressed="true">G1 (Phipps 튤립 온실)</button>
-              <button type="button" data-house-pick="g2" aria-pressed="false">G2 (Dunedin 흰 유리온실)</button>
-              <button type="button" data-house-pick="g3" aria-pressed="false">G3 (Allan 돌길 꽃 온실)</button>
-              <button type="button" data-house-pick="g4" aria-pressed="false">G4 (잔디 위 유리온실 외관)</button>
+              <button type="button" data-house-pick="b1" aria-pressed="true">방향 B (여백 흰 온실·자갈 새싹)</button>
+              <button type="button" data-house-pick="g2" aria-pressed="false">방향 A-1 (Dunedin 흰 유리온실)</button>
+              <button type="button" data-house-pick="g1" aria-pressed="false">방향 A-2 (Phipps 봄 화단)</button>
+              <button type="button" data-house-pick="g3" aria-pressed="false">방향 A-3 (Allan 돌길 온실)</button>
+              <button type="button" data-house-pick="g4" aria-pressed="false">방향 A-4 (Dunedin 외관)</button>
+              <button type="button" data-house-pick="curr" aria-pressed="false">현재 라이브 (흙 노출)</button>
             </div>
           </div>
         </div>
@@ -256,43 +260,49 @@
   <script>
   (() => {
     const heroFiles = {
-      curr: 'assets/greenhouse-bed.webp',
-      h1: 'assets/compare-hero-h1.webp',
-      h2: 'assets/compare-hero-h2.webp',
+      b1: 'assets/compare-hero-b1.webp',
+      a1: 'assets/compare-hero-a1.webp',
       h3: 'assets/compare-hero-h3.webp',
+      h1: 'assets/compare-hero-h1.webp',
+      orig: 'assets/compare-hero-orig.webp',
+      curr: 'assets/greenhouse-bed.webp',
     };
     const heroLabels = {
-      curr: '현재 (창가 큰 꽃 3송이 · Muffet)',
-      h1: 'H1 (연분홍·크림 튤립 중경 · Butchart Gardens, CC BY-SA 2.0)',
-      h2: 'H2 (작은 튤립 봉오리 화단 · Mainau, CC BY-SA 3.0)',
-      h3: 'H3 (꽃 없이 흰 유리온실 아치 · Dunedin, CC0)',
+      b1: '방향 B (유리온실 창가 여백·밝은 자갈·새잎·봉오리·한 송이)',
+      a1: '방향 A-1 (실사 Tulip Spring Green 닫힌 봉오리 + 여백, CC BY 2.0)',
+      h3: '방향 A-2 (실사 Dunedin 흰 유리온실 아치·잎, CC0)',
+      h1: '이전 중경 꽃밭 (H1 Butchart, CC BY-SA 2.0)',
+      orig: '초기 원본 (3523b9e AI 원판 기준 비교)',
+      curr: '현재 라이브 (Muffet 창가 큰 꽃)',
     };
     const scaleLabels = {
+      compact: '축소·은은히 (36%)',
       orig: '기존 크기 (46%)',
-      compact: '축소·은은히 (31%)',
-      corner: '소형 코너 (우하단 64%)',
+      corner: '소형 코너 (우하단 68%)',
       none: '배경 사진 비움',
     };
     const houseFiles = {
-      curr: 'assets/house.webp',
-      g1: 'assets/compare-house-g1.webp',
+      b1: 'assets/compare-house-b1.webp',
       g2: 'assets/compare-house-g2.webp',
+      g1: 'assets/compare-house-g1.webp',
       g3: 'assets/compare-house-g3.webp',
       g4: 'assets/compare-house-g4.webp',
+      curr: 'assets/house.webp',
     };
     const houseLabels = {
-      curr: '현재 (흙 노출)',
-      g1: 'G1 (Phipps 유리온실 봄 화단, CC0)',
-      g2: 'G2 (Dunedin 흰 유리온실 내부, CC0)',
-      g3: 'G3 (Allan 돌길 꽃 온실, CC BY-SA 4.0)',
-      g4: 'G4 (Dunedin 유리온실 외관, CC0)',
+      b1: '방향 B (여백 넓은 흰 온실 통로·밝은 자갈 위 새싹·봉오리)',
+      g2: '방향 A-1 (Dunedin 흰 유리온실 내부, CC0)',
+      g1: '방향 A-2 (Phipps 유리온실 봄 화단, CC0)',
+      g3: '방향 A-3 (Allan 돌길 꽃 온실, CC BY-SA 4.0)',
+      g4: '방향 A-4 (Dunedin 유리온실 외관, CC0)',
+      curr: '현재 라이브 (흙 많이 노출됨)',
     };
 
     const q = new URLSearchParams(location.search);
     let state = {
-      hero: heroFiles[q.get('hero')] ? q.get('hero') : 'h1',
+      hero: heroFiles[q.get('hero')] ? q.get('hero') : 'b1',
       scale: scaleLabels[q.get('scale')] ? q.get('scale') : 'compact',
-      house: houseFiles[q.get('house')] ? q.get('house') : 'g1',
+      house: houseFiles[q.get('house')] ? q.get('house') : 'b1',
     };
 
     const heroSection = document.getElementById('reading');

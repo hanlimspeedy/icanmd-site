@@ -58,7 +58,7 @@
 }
 
 .lab-label {
-  min-width: 98px;
+  min-width: 102px;
   font-size: 12px;
   font-weight: 700;
   color: var(--action);
@@ -104,37 +104,45 @@
   line-height: 1.45;
 }
 
-/* 새로운 히어로 사진들은 69% 우측 편향 대신 중앙 정렬 + 부드러운 톤 */
-.hero[data-hero-art]:not([data-hero-art="curr"]) .cover-bed img {
+/* 각 히어로 사진의 핵심 피사체 위치에 맞춘 정렬 */
+.hero[data-hero-art="b1"] .cover-bed img,
+.hero[data-hero-art="orig"] .cover-bed img {
+  object-position: 64% bottom;
+}
+.hero[data-hero-art="a1"] .cover-bed img {
+  object-position: 34% center;
+}
+.hero[data-hero-art="h1"] .cover-bed img,
+.hero[data-hero-art="h3"] .cover-bed img {
   object-position: center center;
 }
 
 /* 데스크톱 크기/톤 변형 (min-width: 1051px) */
 @media (min-width: 1051px) {
   .hero[data-hero-scale="compact"] .cover-copy {
-    padding-bottom: clamp(148px, 12.5vw, 200px);
+    padding-bottom: clamp(160px, 14vw, 225px);
   }
   .hero[data-hero-scale="compact"] .cover-bed {
-    height: 31%;
+    height: 36%;
   }
   .hero[data-hero-scale="compact"] .cover-bed img {
-    opacity: .84;
-    mask-image: linear-gradient(to bottom, transparent, #000 36%);
+    opacity: .90;
+    mask-image: linear-gradient(to bottom, transparent, #000 32%);
   }
 
   .hero[data-hero-scale="corner"] .cover-copy {
-    padding-bottom: clamp(140px, 12vw, 190px);
+    padding-bottom: clamp(150px, 13vw, 210px);
   }
   .hero[data-hero-scale="corner"] .cover-bed {
     inset: auto 0 0 auto;
-    width: 64%;
-    height: 30%;
+    width: 68%;
+    height: 35%;
   }
   .hero[data-hero-scale="corner"] .cover-bed img {
-    opacity: .86;
+    opacity: .90;
     mask-image:
-      linear-gradient(to bottom, transparent, #000 34%),
-      linear-gradient(to right, transparent, #000 24%);
+      linear-gradient(to bottom, transparent, #000 32%),
+      linear-gradient(to right, transparent, #000 22%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
   }
@@ -152,11 +160,11 @@
 @media (min-width: 700px) and (max-width: 1050px) {
   .hero[data-hero-scale="compact"] .cover-bed,
   .hero[data-hero-scale="corner"] .cover-bed {
-    width: 28%;
+    width: 31%;
   }
   .hero[data-hero-scale="compact"] .cover-bed img,
   .hero[data-hero-scale="corner"] .cover-bed img {
-    opacity: .82;
+    opacity: .88;
   }
   .hero[data-hero-scale="none"] .cover-copy {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -168,14 +176,21 @@
 
 /* 모바일 크기/톤 변형 */
 @media (max-width: 699px) {
+  .hero[data-hero-art="b1"] .cover-bed img,
+  .hero[data-hero-art="orig"] .cover-bed img {
+    object-position: 74% bottom;
+  }
+  .hero[data-hero-art="a1"] .cover-bed img {
+    object-position: 33% center;
+  }
   .hero[data-hero-scale="compact"] .cover-bed,
   .hero[data-hero-scale="corner"] .cover-bed {
-    width: 40%;
+    width: 44%;
   }
   .hero[data-hero-scale="compact"] .cover-bed img,
   .hero[data-hero-scale="corner"] .cover-bed img {
-    opacity: .80;
-    mask-image: linear-gradient(90deg, transparent, #000 38%);
+    opacity: .88;
+    mask-image: linear-gradient(90deg, transparent, #000 34%);
   }
   .hero[data-hero-scale="none"] .cover-copy {
     grid-template-columns: minmax(0, 1fr);
