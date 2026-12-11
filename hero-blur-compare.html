@@ -84,52 +84,172 @@
     font-weight: 680;
   }
 
-  /* 1안: 은은한 유리빛 소프트 블러 (실루엣 유지, 거친 자갈 질감 완화) */
-  html[data-hero-blur="soft"] .cover-bed {
-    background: #f5f4ee;
+  /* 공통 이중 레이어 구조 */
+  .cover-bed {
+    position: relative;
+    background: #fdfcf9;
   }
-  html[data-hero-blur="soft"] .cover-bed img {
-    filter: blur(2.6px) brightness(1.03) saturate(.94);
-    transform: scale(1.035);
-    transform-origin: center center;
+  .cover-bed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+  .cover-bed img.bed-true {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .cover-bed .bed-ribs {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .5s ease;
   }
 
-  /* 2안: 깊은 서리 유리 블러 + 종이빛 베일 (온실 빛과 색감만 미장센으로 남김) */
-  html[data-hero-blur="mist"] .cover-bed {
-    position: relative;
-    background: #f5f4ee;
-    border-color: #e3e2d9;
-    box-shadow: 0 4px 16px rgba(21, 35, 28, .04);
+  /* 현재 원본 */
+  html[data-hero-effect="sharp"] .cover-bed img.bed-muted {
+    filter: none;
+    opacity: 1;
   }
-  html[data-hero-blur="mist"] .cover-bed img {
-    filter: blur(6.5px) brightness(1.06) saturate(.88);
-    transform: scale(1.065);
-    transform-origin: center center;
+  html[data-hero-effect="sharp"] .cover-bed img.bed-true {
+    display: none;
   }
-  html[data-hero-blur="mist"] .cover-bed::after {
+
+  /* 1안: 리브드(플루티드) 유리 스트라이프 결 + 은은한 빛 결로 원래 색 복원 */
+  html[data-hero-effect="fluted"] .cover-bed img.bed-muted {
+    filter: saturate(.25) contrast(.92) brightness(1.07);
+    opacity: .72;
+    transition: opacity .55s ease, filter .55s ease;
+  }
+  html[data-hero-effect="fluted"] .cover-bed img.bed-true {
+    -webkit-mask-image: linear-gradient(108deg, transparent 32%, rgba(0,0,0,.55) 42%, #000 50%, rgba(0,0,0,.55) 58%, transparent 68%);
+    mask-image: linear-gradient(108deg, transparent 32%, rgba(0,0,0,.55) 42%, #000 50%, rgba(0,0,0,.55) 58%, transparent 68%);
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+    animation: flutedLight 9s ease-in-out infinite;
+    transition: opacity .5s ease;
+  }
+  html[data-hero-effect="fluted"] .cover-bed .bed-ribs {
+    opacity: .92;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(253, 252, 249, .54) 0px,
+      rgba(253, 252, 249, .54) 3px,
+      rgba(255, 255, 255, .10) 3px,
+      rgba(255, 255, 255, .10) 10px,
+      rgba(37, 60, 45, .04) 10px,
+      rgba(37, 60, 45, .04) 11px
+    );
+    -webkit-mask-image: linear-gradient(108deg, #000 0%, #000 34%, rgba(0,0,0,.12) 50%, #000 66%, #000 100%);
+    mask-image: linear-gradient(108deg, #000 0%, #000 34%, rgba(0,0,0,.12) 50%, #000 66%, #000 100%);
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+    animation: flutedLight 9s ease-in-out infinite;
+  }
+  html[data-hero-effect="fluted"] .cover-bed:hover .bed-ribs {
+    opacity: .08;
+  }
+  html[data-hero-effect="fluted"] .cover-bed:hover img.bed-true {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+  }
+
+  @keyframes flutedLight {
+    0%, 10%   { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+    50%, 60%  { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    100%      { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+  }
+
+  /* 2안: 왼쪽(새잎) -> 오른쪽(개화)으로 원래 색이 흐르며 차오르는 와이프 */
+  html[data-hero-effect="sweep"] .cover-bed img.bed-muted {
+    filter: saturate(.22) contrast(.91) brightness(1.08);
+    opacity: .70;
+  }
+  html[data-hero-effect="sweep"] .cover-bed img.bed-true {
+    -webkit-mask-image: linear-gradient(102deg, #000 0%, #000 36%, transparent 50%);
+    mask-image: linear-gradient(102deg, #000 0%, #000 36%, transparent 50%);
+    -webkit-mask-size: 280% 100%;
+    mask-size: 280% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    animation: springSweep 8.5s ease-in-out infinite;
+  }
+  html[data-hero-effect="sweep"] .cover-bed::after {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 2;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(253, 252, 249, .14) 0%, rgba(253, 252, 249, .05) 55%, rgba(253, 252, 249, .22) 100%);
+    background: linear-gradient(102deg, transparent 41%, rgba(253, 252, 249, .58) 46%, rgba(255, 255, 255, .28) 49%, transparent 54%);
+    background-size: 280% 100%;
+    background-repeat: no-repeat;
+    background-position: 100% 0;
+    animation: springSheen 8.5s ease-in-out infinite;
+  }
+  html[data-hero-effect="sweep"] .cover-bed:hover img.bed-true {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+  }
+  html[data-hero-effect="sweep"] .cover-bed:hover::after {
+    opacity: 0;
+  }
+
+  @keyframes springSweep {
+    0%, 10%   { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    46%, 68%  { -webkit-mask-position: 0% 0;   mask-position: 0% 0; }
+    100%      { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  }
+  @keyframes springSheen {
+    0%, 10%   { background-position: 100% 0; }
+    46%, 68%  { background-position: 0% 0; }
+    100%      { background-position: 100% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-hero-effect="fluted"] .cover-bed img.bed-true,
+    html[data-hero-effect="fluted"] .cover-bed .bed-ribs,
+    html[data-hero-effect="sweep"] .cover-bed img.bed-true,
+    html[data-hero-effect="sweep"] .cover-bed::after {
+      animation: none;
+      -webkit-mask-position: 50% 0;
+      mask-position: 50% 0;
+      background-position: 50% 0;
+    }
   }
 </style>
 <script>
   (function(){
-    var q = new URLSearchParams(location.search).get('blur') || 'soft';
-    if (['soft', 'mist', 'sharp'].indexOf(q) === -1) q = 'soft';
-    document.documentElement.dataset.heroBlur = q;
+    var q = new URLSearchParams(location.search).get('effect') || 'fluted';
+    if (['fluted', 'sweep', 'sharp'].indexOf(q) === -1) q = 'fluted';
+    document.documentElement.dataset.heroEffect = q;
   })();
 </script>
 </head>
 <body id="top">
-  <div class="compare-bar" role="region" aria-label="히어로 도판 흐림 비교">
+  <div class="compare-bar" role="region" aria-label="히어로 스트라이프 및 색 흐름 비교">
     <div class="compare-bar-inner">
-      <div class="compare-title"><span>히어로 도판 흐림 비교</span><strong>선명함 vs 소프트 블러</strong></div>
-      <div class="compare-tabs" role="group" aria-label="흐림 단계 선택">
-        <button type="button" data-blur="soft" aria-pressed="true">1안. 은은한 소프트 블러 (2.6px · 추천)</button>
-        <button type="button" data-blur="mist" aria-pressed="false">2안. 깊은 서리 유리 블러 (6.5px)</button>
-        <button type="button" data-blur="sharp" aria-pressed="false">현재 원본 (선명함)</button>
+      <div class="compare-title"><span>히어로 도판 연출 비교</span><strong>흐린 베이스 → 원래 색 복원 (마우스를 올리면 전체 선명)</strong></div>
+      <div class="compare-tabs" role="group" aria-label="연출안 선택">
+        <button type="button" data-effect="fluted" aria-pressed="true">1안. 유리 스트라이프 결 + 빛 흐름</button>
+        <button type="button" data-effect="sweep" aria-pressed="false">2안. 왼쪽→오른쪽 원래 색 차오름</button>
+        <button type="button" data-effect="sharp" aria-pressed="false">현재 원본</button>
       </div>
     </div>
   </div>
@@ -146,7 +266,7 @@
   <main id="main">
     <section id="reading" class="hero" aria-labelledby="hero-title">
       <div class="cover-copy">
-        <div class="cover-bed"><img src="assets/greenhouse-bed.webp" alt="" width="1140" height="456" fetchpriority="high"></div>
+        <div class="cover-bed"><img class="bed-muted" src="assets/greenhouse-bed.webp" alt="" width="1140" height="456" fetchpriority="high"><img class="bed-true" src="assets/greenhouse-bed.webp" alt="" width="1140" height="456" aria-hidden="true"><span class="bed-ribs" aria-hidden="true"></span></div>
         <p class="product-type">보이는 그대로 고치는 Markdown 편집기</p>
         <h1 id="hero-title">MD 문서,<br>읽으며 고칩니다.</h1>
         <p class="hero-intro">여러 Markdown 파일을 편하게 읽다가,<br>고칠 곳이 보이면 그 자리에서 바로 손보세요.</p>
@@ -405,21 +525,22 @@
 <script>
   (function(){
     var root = document.documentElement;
-    var btns = document.querySelectorAll('.compare-tabs button[data-blur]');
+    var btns = document.querySelectorAll('.compare-tabs button[data-effect]');
     function apply(mode, push){
-      root.dataset.heroBlur = mode;
+      root.dataset.heroEffect = mode;
       btns.forEach(function(b){
-        b.setAttribute('aria-pressed', b.dataset.blur === mode ? 'true' : 'false');
+        b.setAttribute('aria-pressed', b.dataset.effect === mode ? 'true' : 'false');
       });
       if (push) {
         var u = new URL(location.href);
-        u.searchParams.set('blur', mode);
+        u.searchParams.delete('blur');
+        u.searchParams.set('effect', mode);
         history.replaceState(null, '', u.toString());
       }
     }
-    apply(root.dataset.heroBlur || 'soft', false);
+    apply(root.dataset.heroEffect || 'fluted', false);
     btns.forEach(function(b){
-      b.addEventListener('click', function(){ apply(b.dataset.blur, true); });
+      b.addEventListener('click', function(){ apply(b.dataset.effect, true); });
     });
   })();
 </script>
