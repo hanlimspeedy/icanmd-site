@@ -22,6 +22,13 @@ document.addEventListener('keydown', (event) => {
     menu.focus()
   }
 })
+for (const topLink of document.querySelectorAll('a[href="#top"]')) {
+  topLink.addEventListener('click', (event) => {
+    event.preventDefault()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+  })
+}
 
 const platforms = [
   { key: 'windows', name: 'Windows x64', filename: 'Windows용 다운로드' },
