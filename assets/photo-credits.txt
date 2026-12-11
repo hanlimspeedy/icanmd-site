@@ -1,11 +1,5 @@
 # Photo Credits (CC0 / CC BY 2.0 / CC BY-SA 2.0)
 
-- flower.webp
-  Title: Pale Pink Tulip
-  Author: revjett
-  License: CC BY 2.0
-  Source: https://www.flickr.com/photos/31276415@N08/3022778824
-
 - growth-study.webp (3-panel composite)
   - Left (sprout): "sprouting tulip plants" by Muffet (CC BY 2.0) — https://www.flickr.com/photos/53133240@N00/11322053
   - Center (bud): "Tulip Spring Green (33916665021)" by James Johnstone from Ecclefechan, Scotland (CC BY 2.0) — https://commons.wikimedia.org/w/index.php?curid=136124617
