@@ -1,0 +1,340 @@
+/* 커스텀 온실·관찰 노트 4색 듀오톤 SVG 아이콘 + 통일된 보조 조작 시안 스타일 */
+
+:root {
+  --ico-paper: #fdfcf9;
+  --ico-cream: #f4f1e7;
+  --ico-leaf: #dce8db;
+  --ico-petal: #f4d7dc;
+  --ico-guide-fill: #dfeaf6;
+  --ico-ink: #253c2d;
+  --ico-action: #365c40;
+  --ico-guide: #4183c4;
+}
+
+.ui-lab-wrap {
+  max-width: 1760px;
+  margin: 10px auto 0;
+  padding-inline: clamp(16px, 3vw, 44px);
+}
+.ui-lab {
+  padding: 12px 16px;
+  background: #f7f5ef;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  display: grid;
+  gap: 8px;
+}
+.lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.lab-head strong { font-size: 13px; color: var(--ink); }
+.lab-jump { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+.lab-jump a { color: var(--action); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lab-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.lab-label { min-width: 96px; font-size: 12px; font-weight: 700; color: var(--action); }
+.lab-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-buttons button {
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid #cdd3c9;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 560;
+}
+.lab-buttons button[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: #ffffff;
+  font-weight: 650;
+}
+.lab-note { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+/* 커스텀 SVG 팔레트 */
+.eco-ico {
+  flex: none;
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  transition: transform .16s ease;
+}
+.eco-ico .ico-paper { fill: var(--ico-paper); }
+.eco-ico .ico-cream { fill: var(--ico-cream); }
+.eco-ico .ico-leaf { fill: var(--ico-leaf); transition: fill .16s ease; }
+.eco-ico .ico-petal { fill: var(--ico-petal); transition: fill .16s ease; }
+.eco-ico .ico-guide-fill { fill: var(--ico-guide-fill); }
+.eco-ico .ico-ink { stroke: var(--ico-ink); fill-opacity: 1; }
+.eco-ico .ico-paper.ico-ink { fill: var(--ico-paper); stroke: var(--ico-ink); }
+.eco-ico .ico-cream.ico-ink { fill: var(--ico-cream); stroke: var(--ico-ink); }
+.eco-ico .ico-leaf.ico-ink { fill: var(--ico-leaf); stroke: var(--ico-ink); }
+.eco-ico .ico-action { fill: var(--ico-action); }
+.eco-ico .ico-action-s { stroke: var(--ico-action); fill: none; }
+.eco-ico .ico-guide { stroke: var(--ico-guide); }
+.eco-ico .ico-guide-fill.ico-guide { fill: var(--ico-guide-fill); stroke: var(--ico-guide); }
+.eco-ico .ico-petal.ico-guide { fill: var(--ico-petal); stroke: var(--ico-guide); }
+
+/* 기본 라이브 모드에서는 커스텀 SVG를 감추고 기존 텍스트/기호를 복원해 1:1 비교 */
+body[data-ui-style="live"] .eco-ico,
+body[data-ui-style="live"] .cell-chevron {
+  display: none;
+}
+body[data-ui-style="live"] .margin-actions,
+body[data-ui-style="live"] .output-actions {
+  display: contents;
+}
+body:not([data-ui-style="live"]) .legacy-glyph {
+  display: none;
+}
+body:not([data-ui-style="live"]) .cell-note .chev-label::after {
+  content: "자세히";
+}
+body:not([data-ui-style="live"]) .cell-note[open] .chev-label::after {
+  content: "접기";
+}
+
+/* =========================================================
+   모드 1: 종이 도구 버튼 (추천 — 커스텀 아이콘 + 통일된 촉감)
+   ========================================================= */
+body[data-ui-style="card"] :is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 12px 5px 8px;
+  background: #ffffff;
+  border: 1px solid #c6cfc3;
+  border-radius: 5px;
+  box-shadow: 0 1px 0 #d8dfd6;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 610;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s, transform .12s, box-shadow .15s;
+}
+
+body[data-ui-style="card"] :is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence
+):hover {
+  background: #f3f6f0;
+  border-color: var(--action);
+  box-shadow: 0 1px 0 #bec8bb;
+  text-decoration: none;
+  transform: translateY(-0.5px);
+}
+
+body[data-ui-style="card"] :is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence
+):active {
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+body[data-ui-style="card"] .try-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px 6px 9px;
+  background: #fdfcf9e6;
+  border: 1px solid #c6cfc3;
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 610;
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s;
+}
+body[data-ui-style="card"] .try-link:hover {
+  background: #f3f6f0;
+  border-color: var(--action);
+  text-decoration: none;
+}
+
+body[data-ui-style="card"] .table-guide-toggle[aria-pressed="true"] {
+  background: #eef4fa;
+  border-color: #82add8;
+  color: #1f4f7f;
+}
+
+/* =========================================================
+   모드 2: 잉크 밑줄 (커스텀 아이콘 + 박스 없는 에디토리얼 링크)
+   ========================================================= */
+body[data-ui-style="ink"] :is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence,
+  .try-link
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 3px 2px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 610;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(54, 92, 64, .34);
+  transition: border-color .15s, color .15s;
+}
+body[data-ui-style="ink"] :is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence,
+  .try-link
+):hover {
+  color: var(--action);
+  border-bottom-color: var(--action);
+  border-bottom-width: 1.5px;
+}
+
+/* 공통 아이콘 hover 반응 및 기존 CSS 잔여 기호 억제 */
+body:not([data-ui-style="live"]) .table-guide-toggle::before {
+  display: none;
+}
+body:not([data-ui-style="live"]) :is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence,
+  .try-link
+):hover .eco-ico {
+  transform: scale(1.06);
+}
+body:not([data-ui-style="live"]) :is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence,
+  .try-link
+):hover .eco-ico .ico-leaf {
+  fill: #cbe0c9;
+}
+
+/* 자리 정돈: 여백·줄바꿈이 부딪히지 않도록 미세 조정 */
+body:not([data-ui-style="live"]) .chapter-aside .film-link {
+  margin-top: 12px;
+}
+body:not([data-ui-style="live"]) .output-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+body:not([data-ui-style="live"]) .output-actions .output-link,
+body:not([data-ui-style="live"]) .output-actions .slide-evidence {
+  margin: 0;
+}
+body:not([data-ui-style="live"]) .margin-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* 접기 요소 (<details class="cell-note"> "AI에게 수정 맡길 때도 한 칸만") */
+body:not([data-ui-style="live"]) .cell-note {
+  margin-top: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #f6f4ec;
+  overflow: hidden;
+}
+body:not([data-ui-style="live"]) .cell-note summary {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 620;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color .15s;
+}
+body:not([data-ui-style="live"]) .cell-note summary::-webkit-details-marker {
+  display: none;
+}
+body:not([data-ui-style="live"]) .cell-note summary:hover {
+  background: #efede3;
+}
+body:not([data-ui-style="live"]) .cell-chevron {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--action);
+}
+body:not([data-ui-style="live"]) .cell-chevron svg {
+  transition: transform .18s ease;
+}
+body:not([data-ui-style="live"]) .cell-note[open] .cell-chevron svg {
+  transform: rotate(180deg);
+}
+body:not([data-ui-style="live"]) .cell-note p {
+  margin: 0;
+  padding: 0 12px 11px 41px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (max-width: 699px) {
+  body:not([data-ui-style="live"]) .reader figcaption {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body:not([data-ui-style="live"]) .cell-note p {
+    padding-left: 12px;
+  }
+}
