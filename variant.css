@@ -464,10 +464,11 @@ dialog {
   text-decoration: none;
 }
 
-.table-guide-toggle[aria-pressed="true"] {
-  background: #eef4fa;
-  border-color: #82add8;
-  color: #1f4f7f;
+.table-guide-toggle[aria-pressed="false"] .ico-guide-fill {
+  fill: var(--ico-paper);
+}
+.table-guide-toggle[aria-pressed="false"] .ico-guide {
+  stroke: #94a197;
 }
 
 :is(

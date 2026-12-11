@@ -73,6 +73,11 @@ const tableDemo = document.querySelector('[data-demo="table"]')
 const tableButtons = [...tableDemo.querySelectorAll('.switch button')]
 const tableGuide = tableDemo.querySelector('.guide-outline')
 const guideToggle = tableDemo.querySelector('[data-table-guide]')
+const guideLabel = guideToggle.querySelector('span')
+function setGuideShown(shown) {
+  guideToggle.setAttribute('aria-pressed', String(shown))
+  if (guideLabel) guideLabel.textContent = shown ? '안내선 숨기기' : '안내선 표시'
+}
 function showTable(index) {
   const [file, description] = tableScenes[index]
   tableDemo.dataset.scene = file
@@ -82,21 +87,24 @@ function showTable(index) {
   image.alt = description
   tableGuide.dataset.edge = index === 1 ? 'bottom' : 'right'
   guideToggle.hidden = index === 0
-  tableGuide.hidden = index === 0 || guideToggle.getAttribute('aria-pressed') !== 'true'
+  const pressed = guideToggle.getAttribute('aria-pressed') === 'true'
+  tableGuide.hidden = index === 0 || !pressed
+  setGuideShown(pressed)
   tableDemo.querySelector('figcaption').textContent = description
   tableButtons.forEach((other, i) => other.setAttribute('aria-pressed', String(index === i)))
 }
 tableButtons.forEach((button, index) => button.addEventListener('click', () => showTable(index)))
 guideToggle.addEventListener('click', () => {
-  tableGuide.hidden = !tableGuide.hidden
-  guideToggle.setAttribute('aria-pressed', String(!tableGuide.hidden))
+  const nextShown = tableGuide.hidden
+  tableGuide.hidden = !nextShown
+  setGuideShown(nextShown)
 })
 tableDemo.querySelector('.switch').hidden = false
 showTable(1)
 const dateLink = document.querySelector('[data-date]')
 dateLink.hidden = false
 dateLink.addEventListener('click', () => {
-  guideToggle.setAttribute('aria-pressed', 'true')
+  setGuideShown(true)
   showTable(2)
   tableButtons[2].focus({preventScroll:true})
   tableDemo.scrollIntoView({block:'center'})
