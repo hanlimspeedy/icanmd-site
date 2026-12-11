@@ -143,8 +143,8 @@ slideStrip.hidden = false
 
 const hero = document.querySelector('.hero-figure')
 const readingScenes = [
-  { file: 'read-visit', description: '문법 기호 없이 표와 사진이 정리된 모양 그대로 읽습니다.', alt: 'Spring Greenhouse Walk. 두 문서가 열린 icanMD에 관람 안내 표와 온실 사진이 보입니다.' },
-  { file: 'read-note', description: '다른 문서를 열어도 읽던 화면 그대로 자연스럽게 이어집니다.', alt: 'Tulip Field Notes. icanMD에 꽃잎과 봉오리의 상태, 다음 관찰일과 사진이 보입니다.' },
+  { file: 'read-visit', description: '문법 기호에 방해받지 않고 안내문과 온실 사진, 체크리스트를 읽습니다.', alt: 'Spring Greenhouse Walk. 인용구, 온실 통로 사진, 관람 구역 목록과 체크리스트가 담긴 Visitor Guide.md 편집 화면입니다.' },
+  { file: 'read-note', description: '관찰표와 비교 사진이 담긴 다른 마크다운 파일로 바로 넘어갑니다.', alt: 'Tulip Field Notes. 관찰 상태 표와 봉오리·홑튤립 비교 사진이 나란히 놓인 Field Notes.md 편집 화면입니다.' },
 ]
 const heroButtons = [...document.querySelectorAll('.hero-switch button')]
 function showDocument(index) {
