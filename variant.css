@@ -331,3 +331,234 @@
     padding: 0;
   }
 }
+
+/* 온실·관찰 노트 4색 듀오톤 커스텀 SVG 아이콘 및 통일 보조 버튼 */
+:root {
+  --ico-paper: #fdfcf9;
+  --ico-cream: #f4f1e7;
+  --ico-leaf: #dce8db;
+  --ico-petal: #f4d7dc;
+  --ico-guide-fill: #dfeaf6;
+  --ico-ink: #253c2d;
+  --ico-action: #365c40;
+  --ico-guide: #4183c4;
+}
+
+.eco-ico {
+  flex: none;
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  transition: transform .16s ease;
+}
+.eco-ico .ico-paper { fill: var(--ico-paper); }
+.eco-ico .ico-cream { fill: var(--ico-cream); }
+.eco-ico .ico-leaf { fill: var(--ico-leaf); transition: fill .16s ease; }
+.eco-ico .ico-petal { fill: var(--ico-petal); transition: fill .16s ease; }
+.eco-ico .ico-guide-fill { fill: var(--ico-guide-fill); }
+.eco-ico .ico-ink { stroke: var(--ico-ink); fill-opacity: 1; }
+.eco-ico .ico-paper.ico-ink { fill: var(--ico-paper); stroke: var(--ico-ink); }
+.eco-ico .ico-cream.ico-ink { fill: var(--ico-cream); stroke: var(--ico-ink); }
+.eco-ico .ico-leaf.ico-ink { fill: var(--ico-leaf); stroke: var(--ico-ink); }
+.eco-ico .ico-action { fill: var(--ico-action); }
+.eco-ico .ico-action-s { stroke: var(--ico-action); fill: none; }
+.eco-ico .ico-guide { stroke: var(--ico-guide); }
+.eco-ico .ico-guide-fill.ico-guide { fill: var(--ico-guide-fill); stroke: var(--ico-guide); }
+.eco-ico .ico-petal.ico-guide { fill: var(--ico-petal); stroke: var(--ico-guide); }
+
+:is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 12px 5px 8px;
+  background: #ffffff;
+  border: 1px solid #c6cfc3;
+  border-radius: 5px;
+  box-shadow: 0 1px 0 #d8dfd6;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 610;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s, transform .12s, box-shadow .15s;
+}
+
+:is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence
+):hover {
+  background: #f3f6f0;
+  border-color: var(--action);
+  box-shadow: 0 1px 0 #bec8bb;
+  text-decoration: none;
+  transform: translateY(-0.5px);
+}
+
+:is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence
+):active {
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.try-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px 6px 9px;
+  background: #fdfcf9e6;
+  border: 1px solid #c6cfc3;
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 610;
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s;
+}
+.try-link:hover {
+  background: #f3f6f0;
+  border-color: var(--action);
+  text-decoration: none;
+}
+
+.table-guide-toggle[aria-pressed="true"] {
+  background: #eef4fa;
+  border-color: #82add8;
+  color: #1f4f7f;
+}
+
+:is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence,
+  .try-link
+):hover .eco-ico {
+  transform: scale(1.06);
+}
+:is(
+  .expand-control,
+  .film-link,
+  .sub-action,
+  .table-guide-toggle,
+  .ink-link,
+  .output-link,
+  .slide-evidence,
+  .try-link
+):hover .eco-ico .ico-leaf {
+  fill: #cbe0c9;
+}
+
+.chapter-aside .film-link {
+  margin-top: 12px;
+}
+.output-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.output-actions .output-link,
+.output-actions .slide-evidence {
+  margin: 0;
+}
+.margin-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cell-note {
+  margin-top: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #f6f4ec;
+  overflow: hidden;
+}
+.cell-note summary {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 620;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color .15s;
+}
+.cell-note summary::-webkit-details-marker {
+  display: none;
+}
+.cell-note summary:hover {
+  background: #efede3;
+}
+.cell-chevron {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--action);
+}
+.cell-chevron .chev-label::after {
+  content: "자세히";
+}
+.cell-note[open] .cell-chevron .chev-label::after {
+  content: "접기";
+}
+.cell-chevron svg {
+  transition: transform .18s ease;
+}
+.cell-note[open] .cell-chevron svg {
+  transform: rotate(180deg);
+}
+.cell-note p {
+  margin: 0;
+  padding: 0 12px 11px 41px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (max-width: 699px) {
+  .reader figcaption {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cell-note p {
+    padding-left: 12px;
+  }
+}
