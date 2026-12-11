@@ -575,11 +575,20 @@ dialog {
 }
 
 @media (max-width: 699px) {
+  h1 {
+    font-size: clamp(30px, 8.2vw, 52px);
+  }
   .reader figcaption {
     flex-wrap: wrap;
     gap: 8px;
   }
   .cell-note p {
     padding-left: 12px;
+  }
+}
+
+@media (min-width: 1051px) {
+  .hero h1 {
+    font-size: clamp(46px, 4.55vw, 74px);
   }
 }
