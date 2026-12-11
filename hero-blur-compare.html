@@ -120,12 +120,14 @@
     display: none;
   }
 
-  /* 1안: 리브드(플루티드) 유리 스트라이프 결 + 은은한 빛 결로 원래 색 복원 */
+  /* 1안: 가로 유리 스트라이프 결 + 빛 흐름으로 원래 색 복원 */
+  html[data-hero-effect="horizon"] .cover-bed img.bed-muted,
   html[data-hero-effect="fluted"] .cover-bed img.bed-muted {
     filter: saturate(.25) contrast(.92) brightness(1.07);
     opacity: .72;
     transition: opacity .55s ease, filter .55s ease;
   }
+  html[data-hero-effect="horizon"] .cover-bed img.bed-true,
   html[data-hero-effect="fluted"] .cover-bed img.bed-true {
     -webkit-mask-image: linear-gradient(108deg, transparent 32%, rgba(0,0,0,.55) 42%, #000 50%, rgba(0,0,0,.55) 58%, transparent 68%);
     mask-image: linear-gradient(108deg, transparent 32%, rgba(0,0,0,.55) 42%, #000 50%, rgba(0,0,0,.55) 58%, transparent 68%);
@@ -138,17 +140,9 @@
     animation: flutedLight 9s ease-in-out infinite;
     transition: opacity .5s ease;
   }
+  html[data-hero-effect="horizon"] .cover-bed .bed-ribs,
   html[data-hero-effect="fluted"] .cover-bed .bed-ribs {
     opacity: .92;
-    background-image: repeating-linear-gradient(
-      90deg,
-      rgba(253, 252, 249, .54) 0px,
-      rgba(253, 252, 249, .54) 3px,
-      rgba(255, 255, 255, .10) 3px,
-      rgba(255, 255, 255, .10) 10px,
-      rgba(37, 60, 45, .04) 10px,
-      rgba(37, 60, 45, .04) 11px
-    );
     -webkit-mask-image: linear-gradient(108deg, #000 0%, #000 34%, rgba(0,0,0,.12) 50%, #000 66%, #000 100%);
     mask-image: linear-gradient(108deg, #000 0%, #000 34%, rgba(0,0,0,.12) 50%, #000 66%, #000 100%);
     -webkit-mask-size: 300% 100%;
@@ -159,9 +153,33 @@
     mask-position: 0% 0;
     animation: flutedLight 9s ease-in-out infinite;
   }
+  html[data-hero-effect="horizon"] .cover-bed .bed-ribs {
+    background-image: repeating-linear-gradient(
+      180deg,
+      rgba(253, 252, 249, .54) 0px,
+      rgba(253, 252, 249, .54) 3px,
+      rgba(255, 255, 255, .10) 3px,
+      rgba(255, 255, 255, .10) 10px,
+      rgba(37, 60, 45, .04) 10px,
+      rgba(37, 60, 45, .04) 11px
+    );
+  }
+  html[data-hero-effect="fluted"] .cover-bed .bed-ribs {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(253, 252, 249, .54) 0px,
+      rgba(253, 252, 249, .54) 3px,
+      rgba(255, 255, 255, .10) 3px,
+      rgba(255, 255, 255, .10) 10px,
+      rgba(37, 60, 45, .04) 10px,
+      rgba(37, 60, 45, .04) 11px
+    );
+  }
+  html[data-hero-effect="horizon"] .cover-bed:hover .bed-ribs,
   html[data-hero-effect="fluted"] .cover-bed:hover .bed-ribs {
     opacity: .08;
   }
+  html[data-hero-effect="horizon"] .cover-bed:hover img.bed-true,
   html[data-hero-effect="fluted"] .cover-bed:hover img.bed-true {
     -webkit-mask-image: none;
     mask-image: none;
@@ -174,81 +192,32 @@
     100%      { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
   }
 
-  /* 2안: 왼쪽(새잎) -> 오른쪽(개화)으로 원래 색이 흐르며 차오르는 와이프 */
-  html[data-hero-effect="sweep"] .cover-bed img.bed-muted {
-    filter: saturate(.22) contrast(.91) brightness(1.08);
-    opacity: .70;
-  }
-  html[data-hero-effect="sweep"] .cover-bed img.bed-true {
-    -webkit-mask-image: linear-gradient(102deg, #000 0%, #000 36%, transparent 50%);
-    mask-image: linear-gradient(102deg, #000 0%, #000 36%, transparent 50%);
-    -webkit-mask-size: 280% 100%;
-    mask-size: 280% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-    animation: springSweep 8.5s ease-in-out infinite;
-  }
-  html[data-hero-effect="sweep"] .cover-bed::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: linear-gradient(102deg, transparent 41%, rgba(253, 252, 249, .58) 46%, rgba(255, 255, 255, .28) 49%, transparent 54%);
-    background-size: 280% 100%;
-    background-repeat: no-repeat;
-    background-position: 100% 0;
-    animation: springSheen 8.5s ease-in-out infinite;
-  }
-  html[data-hero-effect="sweep"] .cover-bed:hover img.bed-true {
-    -webkit-mask-image: none;
-    mask-image: none;
-    animation: none;
-  }
-  html[data-hero-effect="sweep"] .cover-bed:hover::after {
-    opacity: 0;
-  }
-
-  @keyframes springSweep {
-    0%, 10%   { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-    46%, 68%  { -webkit-mask-position: 0% 0;   mask-position: 0% 0; }
-    100%      { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-  }
-  @keyframes springSheen {
-    0%, 10%   { background-position: 100% 0; }
-    46%, 68%  { background-position: 0% 0; }
-    100%      { background-position: 100% 0; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    html[data-hero-effect="horizon"] .cover-bed img.bed-true,
+    html[data-hero-effect="horizon"] .cover-bed .bed-ribs,
     html[data-hero-effect="fluted"] .cover-bed img.bed-true,
-    html[data-hero-effect="fluted"] .cover-bed .bed-ribs,
-    html[data-hero-effect="sweep"] .cover-bed img.bed-true,
-    html[data-hero-effect="sweep"] .cover-bed::after {
+    html[data-hero-effect="fluted"] .cover-bed .bed-ribs {
       animation: none;
       -webkit-mask-position: 50% 0;
       mask-position: 50% 0;
-      background-position: 50% 0;
     }
   }
 </style>
 <script>
   (function(){
-    var q = new URLSearchParams(location.search).get('effect') || 'fluted';
-    if (['fluted', 'sweep', 'sharp'].indexOf(q) === -1) q = 'fluted';
+    var q = new URLSearchParams(location.search).get('effect') || 'horizon';
+    if (['horizon', 'fluted', 'sharp'].indexOf(q) === -1) q = 'horizon';
     document.documentElement.dataset.heroEffect = q;
   })();
 </script>
 </head>
 <body id="top">
-  <div class="compare-bar" role="region" aria-label="히어로 스트라이프 및 색 흐름 비교">
+  <div class="compare-bar" role="region" aria-label="히어로 스트라이프 방향 비교">
     <div class="compare-bar-inner">
-      <div class="compare-title"><span>히어로 도판 연출 비교</span><strong>흐린 베이스 → 원래 색 복원 (마우스를 올리면 전체 선명)</strong></div>
-      <div class="compare-tabs" role="group" aria-label="연출안 선택">
-        <button type="button" data-effect="fluted" aria-pressed="true">1안. 유리 스트라이프 결 + 빛 흐름</button>
-        <button type="button" data-effect="sweep" aria-pressed="false">2안. 왼쪽→오른쪽 원래 색 차오름</button>
+      <div class="compare-title"><span>히어로 도판 스트라이프</span><strong>가로 줄무늬 ↔ 세로 줄무늬 (마우스를 올리면 전체 원래 색)</strong></div>
+      <div class="compare-tabs" role="group" aria-label="스트라이프 선택">
+        <button type="button" data-effect="horizon" aria-pressed="true">1안. 가로 줄무늬 + 빛 흐름</button>
+        <button type="button" data-effect="fluted" aria-pressed="false">2안. 세로 줄무늬 + 빛 흐름</button>
         <button type="button" data-effect="sharp" aria-pressed="false">현재 원본</button>
       </div>
     </div>
@@ -538,7 +507,7 @@
         history.replaceState(null, '', u.toString());
       }
     }
-    apply(root.dataset.heroEffect || 'fluted', false);
+    apply(root.dataset.heroEffect || 'horizon', false);
     btns.forEach(function(b){
       b.addEventListener('click', function(){ apply(b.dataset.effect, true); });
     });
