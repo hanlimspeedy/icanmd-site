@@ -96,6 +96,120 @@
     0 12px 28px rgba(21, 35, 28, .08);
 }
 
+/* PowerPoint 좌측 세로 슬라이드 사이드바 */
+.slide-art {
+  display: grid;
+  grid-template-columns: clamp(86px, 9.2vw, 118px) minmax(0, 1fr);
+  gap: clamp(10px, 1.25vw, 16px);
+  align-items: center;
+}
+.slide-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  border-bottom: 0;
+  border-right: 1px solid rgba(37, 60, 45, .11);
+  padding-right: clamp(9px, 1.1vw, 14px);
+}
+.slide-strip button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 0;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .48);
+  text-align: left;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+.slide-strip button:hover {
+  background: rgba(255, 255, 255, .86);
+  border-color: #c6cfc3;
+  color: var(--ink);
+}
+.slide-strip button[aria-pressed="true"] {
+  background: #ffffff;
+  border: 1px solid var(--action);
+  box-shadow: 0 2px 8px rgba(21, 35, 28, .08);
+  color: var(--ink);
+  font-weight: 660;
+}
+.slide-thumb {
+  display: block;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(37, 60, 45, .14);
+  background: #ffffff;
+}
+.slide-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.slide-name {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding-inline: 1px;
+  white-space: nowrap;
+}
+.slide-name em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.slide-strip button[aria-pressed="true"] .slide-name em {
+  color: var(--action);
+}
+
+@media (min-width: 900px) {
+  .output-spread {
+    grid-template-columns: minmax(0, .74fr) minmax(0, 1.3fr);
+  }
+}
+@media (max-width: 899px) {
+  .slide-art {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 9px;
+  }
+  .slide-strip {
+    gap: 5px;
+    padding-right: 8px;
+  }
+  .slide-strip button {
+    padding: 4px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 699px) {
+  .slide-art {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .slide-leaf {
+    order: -1;
+  }
+  .slide-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    border-right: 0;
+    padding-right: 0;
+  }
+  .slide-strip button {
+    padding: 4px;
+  }
+}
+
 /* 매크로 여백 확대 + 챕터 번호 + 섹션별 구도 교차 */
 .notebook {
   margin-block: clamp(48px, 6vw, 96px);
