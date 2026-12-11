@@ -588,7 +588,101 @@ dialog {
 }
 
 @media (min-width: 1051px) {
+  .hero {
+    align-items: start;
+  }
+  .cover-copy {
+    /* 우측 편집기 무대(.stage-frame) 상단선과 온실 도판 상단선을 맞춤 */
+    padding: calc(clamp(18px, 2.6vw, 46px) + 50px) clamp(24px, 3.6vw, 68px) clamp(28px, 3vw, 46px);
+  }
+  .cover-bed {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1140 / 456;
+    z-index: 0;
+    margin-bottom: clamp(20px, 2.1vw, 30px);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d9d8ce;
+    box-shadow: 0 6px 20px rgba(21, 35, 28, .06);
+  }
+  .cover-bed img {
+    opacity: 1;
+    object-position: center center;
+    mask-image: none;
+  }
   .hero h1 {
     font-size: clamp(46px, 4.55vw, 74px);
+  }
+  .hero-actions {
+    margin-top: 20px;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1050px) {
+  .cover-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 20px;
+    padding: 20px 3.5vw 22px;
+  }
+  .cover-bed {
+    position: static;
+    inset: auto;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    aspect-ratio: 1140 / 456;
+    z-index: 0;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #d9d8ce;
+    box-shadow: 0 4px 16px rgba(21, 35, 28, .05);
+  }
+  .cover-bed img {
+    opacity: 1;
+    object-position: center center;
+    mask-image: none;
+  }
+  .product-type { grid-column: 1; grid-row: 2; margin-bottom: 6px; }
+  .cover-copy h1 { grid-column: 1; grid-row: 3 / 5; }
+  .hero-intro { grid-column: 2; grid-row: 3; }
+  .hero-actions { grid-column: 2; grid-row: 4; margin-top: 6px; }
+}
+
+@media (max-width: 699px) {
+  .cover-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px 18px;
+  }
+  .cover-bed {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1140 / 456;
+    z-index: 0;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #d9d8ce;
+    box-shadow: 0 4px 14px rgba(21, 35, 28, .05);
+  }
+  .cover-bed img {
+    opacity: 1;
+    object-position: center center;
+    mask-image: none;
+  }
+  .cover-copy > .hero-actions {
+    width: 100%;
+    margin-top: 14px;
+    padding-block: 0;
   }
 }
