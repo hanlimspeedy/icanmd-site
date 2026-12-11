@@ -201,7 +201,9 @@ film.addEventListener('close', () => {
 })
 
 const viewer = document.querySelector('#viewer')
+const viewerTitle = viewer.querySelector('#viewer-title')
 const expand = document.querySelector('[data-expand]')
+const slideEvidence = outputs.querySelector('.slide-evidence')
 const scrollArea = viewer.querySelector('.viewer-scroll')
 const scale = viewer.querySelector('[data-scale]')
 function setActualSize(actual) {
@@ -214,14 +216,17 @@ let viewerTrigger = expand
 function openViewer(event) {
   if (typeof viewer.showModal !== 'function') return
   event.preventDefault()
-  viewer.querySelector('img').alt = hero.querySelector('img').alt
   viewerTrigger = event.currentTarget
-  viewer.querySelector('img').src = viewerTrigger.href
+  viewerTitle.textContent = viewerTrigger.dataset.viewerTitle || '전체 편집 화면'
+  const viewerImage = viewer.querySelector('img')
+  viewerImage.alt = viewerTrigger.dataset.viewerAlt || hero.querySelector('img').alt
+  viewerImage.src = viewerTrigger.href
   setActualSize(false)
   viewer.showModal()
 }
 expand.addEventListener('click', openViewer)
 hero.querySelector('[data-open-paper]').addEventListener('click', openViewer)
+if (slideEvidence) slideEvidence.addEventListener('click', openViewer)
 scale.addEventListener('click', () =>
   setActualSize(!scrollArea.classList.contains('full-size')),
 )
